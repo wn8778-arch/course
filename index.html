@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>수산생물검역관리인 교육</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700;900&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#12242A;
+    --ink-soft:#3C5359;
+    --marine-deep:#0B3D4C;
+    --marine:#146C7A;
+    --marine-light:#5FA8AE;
+    --marine-pale:#E4EEEE;
+    --paper:#F5F7F6;
+    --paper-raised:#FFFFFF;
+    --stamp-red:#B4242C;
+    --stamp-red-dark:#8E1B22;
+    --line:#D7E1E0;
+    --shadow: 0 8px 24px rgba(11,61,76,0.10);
+    --radius: 14px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Noto Sans KR', sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.6;
+    word-break:keep-all;
+  }
+  h1,h2,h3,.serif{
+    font-family:'Noto Serif KR', serif;
+    color:var(--marine-deep);
+    letter-spacing:-0.01em;
+  }
+  a{color:inherit;}
+  button{font-family:inherit;cursor:pointer;}
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}
+  }
+
+  /* ---------- Top bar ---------- */
+  .topbar{
+    position:sticky; top:0; z-index:50;
+    background:var(--marine-deep);
+    color:#fff;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 24px;
+    box-shadow:0 2px 12px rgba(0,0,0,0.15);
+  }
+  .topbar .brand{
+    display:flex; align-items:center; gap:10px;
+    font-family:'Noto Serif KR', serif;
+    font-weight:700;
+    font-size:17px;
+    cursor:pointer;
+  }
+  .brand .mark{
+    width:30px;height:30px;border-radius:50%;
+    border:2px solid var(--stamp-red);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--stamp-red);
+    font-size:11px; font-weight:900;
+    background:#fff;
+    flex-shrink:0;
+  }
+  .topbar .progress-pill{
+    display:flex;align-items:center;gap:10px;
+    font-size:13px;
+    color:var(--marine-light);
+  }
+  .progress-track{
+    width:120px;height:6px;border-radius:4px;
+    background:rgba(255,255,255,0.15);
+    overflow:hidden;
+  }
+  .progress-fill{
+    height:100%;
+    background:linear-gradient(90deg, var(--marine-light), #fff);
+    border-radius:4px;
+    transition:width .5s ease;
+  }
+
+  /* ---------- Layout ---------- */
+  .wrap{max-width:980px;margin:0 auto;padding:0 24px;transition:max-width .15s ease;}
+  body.mode-wide .wrap{max-width:1320px;}
+  .view{display:none;}
+  .view.active{display:block;}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding:64px 0 40px;
+    text-align:left;
+  }
+  .hero .eyebrow{
+    display:inline-block;
+    font-size:12px; letter-spacing:0.14em;
+    color:var(--marine);
+    font-weight:700;
+    border:1px solid var(--marine-light);
+    padding:4px 10px;
+    border-radius:20px;
+    margin-bottom:18px;
+  }
+  .hero h1{
+    font-size:38px;
+    font-weight:900;
+    margin:0 0 14px;
+    line-height:1.25;
+  }
+  .hero p.lede{
+    font-size:16px;
+    color:var(--ink-soft);
+    max-width:640px;
+    margin:0 0 28px;
+  }
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--marine-deep);
+    color:#fff;
+    border:none;
+    padding:13px 26px;
+    border-radius:8px;
+    font-size:15px;
+    font-weight:600;
+    transition:background .2s ease, transform .15s ease;
+  }
+  .btn:hover{background:var(--marine); transform:translateY(-1px);}
+  .btn:focus-visible{outline:3px solid var(--marine-light); outline-offset:2px;}
+  .btn.secondary{
+    background:transparent;
+    color:var(--marine-deep);
+    border:1.5px solid var(--marine-deep);
+  }
+  .btn.secondary:hover{background:var(--marine-pale);}
+  .btn.ghost{
+    background:transparent;color:var(--marine-deep); padding:10px 18px;
+  }
+  .btn.ghost:hover{background:var(--marine-pale);}
+  .btn:disabled{opacity:.4;cursor:not-allowed;transform:none;}
+
+  /* orientation strip */
+  .orient{
+    display:flex; gap:14px; overflow-x:auto; padding:6px 0 26px;
+    margin-bottom:8px;
+  }
+  .orient img{
+    height:130px; border-radius:8px; border:1px solid var(--line);
+    box-shadow:var(--shadow);
+    flex-shrink:0;
+  }
+
+  /* ---------- Module grid ---------- */
+  .section-label{
+    font-size:13px; font-weight:700; letter-spacing:.08em;
+    color:var(--marine); text-transform:uppercase;
+    margin:44px 0 16px;
+  }
+  .module-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:16px;
+    margin-bottom:56px;
+  }
+  @media (max-width:640px){ .module-grid{grid-template-columns:1fr;} .hero h1{font-size:28px;} }
+
+  .module-card{
+    background:var(--paper-raised);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:20px 20px 18px;
+    box-shadow:var(--shadow);
+    display:flex; flex-direction:column; gap:10px;
+    text-align:left;
+    position:relative;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .module-card:hover{transform:translateY(-2px); box-shadow:0 12px 28px rgba(11,61,76,0.14);}
+  .module-card .num{
+    font-family:'Noto Serif KR',serif;
+    font-size:13px; color:var(--marine-light); font-weight:700;
+  }
+  .module-card h3{margin:0; font-size:17px;}
+  .module-card .meta{font-size:12.5px;color:var(--ink-soft);}
+  .module-card .status-row{
+    display:flex;align-items:center;justify-content:space-between;
+    margin-top:auto; padding-top:10px;
+  }
+  .stamp-badge{
+    width:38px;height:38px;border-radius:50%;
+    border:2px solid var(--stamp-red);
+    color:var(--stamp-red);
+    display:flex;align-items:center;justify-content:center;
+    font-size:9px;font-weight:900;text-align:center;
+    opacity:0.18;
+    transform:rotate(-12deg);
+  }
+  .stamp-badge.done{opacity:1;}
+  .module-card .go{font-size:13px;font-weight:600;color:var(--marine-deep);}
+
+  /* ---------- Module viewer ---------- */
+  .module-header{
+    padding:36px 0 18px;
+    display:flex; justify-content:space-between; align-items:flex-start; gap:16px;
+    flex-wrap:wrap;
+  }
+  .module-header h2{font-size:26px;margin:4px 0 6px;}
+  .module-header .num{color:var(--marine-light);font-weight:700;font-family:'Noto Serif KR',serif;font-size:14px;}
+
+  .slide-viewer{
+    background:var(--paper-raised);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:22px;
+    margin-bottom:18px;
+  }
+  .slide-frame{
+    width:100%;
+    border-radius:8px;
+    overflow:hidden;
+    background:#eef2f2;
+    display:flex; align-items:center; justify-content:center;
+    border:1px solid var(--line);
+    cursor:zoom-in;
+    position:relative;
+  }
+  .slide-frame img{width:100%;display:block;}
+  .slide-frame .zoom-tag{
+    position:absolute; right:12px; bottom:12px;
+    background:rgba(11,36,42,0.72); color:#fff;
+    font-size:12px; padding:5px 10px; border-radius:20px;
+    pointer-events:none;
+  }
+
+  /* Lightbox */
+  .lightbox{
+    position:fixed; inset:0; background:rgba(8,20,24,0.92);
+    display:none; align-items:center; justify-content:center;
+    z-index:300; padding:30px; cursor:zoom-out;
+  }
+  .lightbox.show{display:flex;}
+  .lightbox img{max-width:100%; max-height:100%; border-radius:6px; box-shadow:0 20px 60px rgba(0,0,0,0.5);}
+  .lightbox .lb-close{
+    position:absolute; top:20px; right:26px;
+    width:40px;height:40px;border-radius:50%;
+    background:rgba(255,255,255,0.12); color:#fff;
+    border:1px solid rgba(255,255,255,0.3);
+    font-size:20px; display:flex;align-items:center;justify-content:center;
+  }
+  .slide-controls{
+    display:flex; align-items:center; justify-content:space-between;
+    margin-top:14px; gap:12px; flex-wrap:wrap;
+  }
+  .slide-controls .count{font-size:13px;color:var(--ink-soft);font-weight:500;}
+  .nav-btns{display:flex;gap:8px;}
+  .icon-btn{
+    width:42px;height:42px;border-radius:8px;
+    border:1.5px solid var(--marine-deep);
+    background:#fff; color:var(--marine-deep);
+    font-size:18px; display:flex;align-items:center;justify-content:center;
+  }
+  .icon-btn:hover{background:var(--marine-pale);}
+  .icon-btn:disabled{opacity:.3;cursor:not-allowed;}
+  .mini-progress{
+    height:5px;border-radius:3px;background:var(--marine-pale);overflow:hidden;margin-top:14px;
+  }
+  .mini-progress .fill{height:100%;background:var(--marine);border-radius:3px;transition:width .3s ease;}
+
+  .below-viewer{
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
+    margin-bottom:60px;
+  }
+  .hint{font-size:13.5px;color:var(--ink-soft);}
+
+  /* ---------- Quiz ---------- */
+  .quiz-card{
+    background:var(--paper-raised);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:26px 28px;
+    margin-bottom:20px;
+  }
+  .quiz-card .qnum{font-size:12.5px;font-weight:700;color:var(--marine);letter-spacing:.06em;margin-bottom:6px;}
+  .quiz-card h4{margin:0 0 16px;font-size:17px;font-weight:600;color:var(--ink);}
+  .options{display:flex;flex-direction:column;gap:10px;}
+  .opt{
+    display:flex;align-items:center;gap:12px;
+    border:1.5px solid var(--line);
+    border-radius:9px;
+    padding:12px 14px;
+    background:#fff;
+    text-align:left;
+    font-size:14.5px;
+    transition:border-color .15s ease, background .15s ease;
+  }
+  .opt:hover{border-color:var(--marine-light);}
+  .opt.selected{border-color:var(--marine); background:var(--marine-pale);}
+  .opt.correct{border-color:#2E7D4F; background:#E9F6EE; color:#1E5C38;}
+  .opt.incorrect{border-color:var(--stamp-red); background:#FBEBEC; color:var(--stamp-red-dark);}
+  .opt .letter{
+    width:24px;height:24px;border-radius:50%;
+    border:1.5px solid currentColor;
+    display:flex;align-items:center;justify-content:center;
+    font-size:12px;font-weight:700;flex-shrink:0;
+  }
+  .quiz-footer{
+    display:flex;justify-content:space-between;align-items:center;
+    margin:26px 0 60px;flex-wrap:wrap;gap:14px;
+  }
+  .quiz-result{
+    font-size:14.5px;font-weight:600;
+  }
+  .quiz-result.pass{color:#1E5C38;}
+  .quiz-result.fail{color:var(--stamp-red-dark);}
+
+  /* ---------- Stamp animation ---------- */
+  .stamp-overlay{
+    position:fixed; inset:0; background:rgba(11,36,42,0.55);
+    display:none; align-items:center; justify-content:center; z-index:200;
+  }
+  .stamp-overlay.show{display:flex;}
+  .stamp-visual{
+    width:180px;height:180px;border-radius:50%;
+    border:6px solid var(--stamp-red);
+    color:var(--stamp-red);
+    background:#fff;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    font-family:'Noto Serif KR',serif;
+    transform:scale(2.4) rotate(-16deg);
+    opacity:0;
+  }
+  .stamp-visual.slam{
+    animation:slam .45s cubic-bezier(.2,.9,.3,1) forwards;
+  }
+  .stamp-visual b{font-size:26px;font-weight:900;}
+  .stamp-visual span{font-size:12px;margin-top:4px;letter-spacing:.05em;}
+  @keyframes slam{
+    0%{transform:scale(2.4) rotate(-16deg); opacity:0;}
+    55%{transform:scale(0.92) rotate(-10deg); opacity:1;}
+    75%{transform:scale(1.06) rotate(-12deg);}
+    100%{transform:scale(1) rotate(-10deg); opacity:1;}
+  }
+
+  /* ---------- Completion ---------- */
+  .complete-hero{
+    text-align:center; padding:70px 0 30px;
+  }
+  .complete-hero .big-stamp{
+    width:120px;height:120px;border-radius:50%;
+    border:5px solid var(--stamp-red); color:var(--stamp-red);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    margin:0 auto 24px; font-family:'Noto Serif KR',serif;
+    transform:rotate(-10deg);
+  }
+  .complete-hero .big-stamp b{font-size:20px;font-weight:900;}
+  .complete-hero .big-stamp span{font-size:11px;}
+  .complete-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:14px;
+    max-width:640px;margin:0 auto 50px;
+  }
+  @media (max-width:640px){.complete-grid{grid-template-columns:repeat(2,1fr);}}
+  .complete-item{
+    background:var(--paper-raised); border:1px solid var(--line); border-radius:12px;
+    padding:16px 10px; text-align:center; font-size:12.5px; color:var(--ink-soft);
+  }
+  .complete-item .mini-stamp{
+    width:40px;height:40px;border-radius:50%;border:2px solid var(--stamp-red);color:var(--stamp-red);
+    display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:900;
+    margin:0 auto 8px;
+  }
+  .pledge{
+    max-width:600px;margin:0 auto 60px;text-align:center;
+    font-family:'Noto Serif KR',serif;font-size:16px;color:var(--marine-deep);
+    line-height:1.9; padding:28px 30px; border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+  }
+  footer{
+    text-align:center;color:var(--ink-soft);font-size:12.5px;padding:30px 0 50px;
+  }
+
+  /* ---------- Certificate ---------- */
+  .cert-section{max-width:640px;margin:0 auto 60px;}
+  .cert-intake{
+    background:var(--paper-raised); border:1px solid var(--line); border-radius:var(--radius);
+    box-shadow:var(--shadow); padding:30px 34px; text-align:center;
+  }
+  .cert-intake h3{margin:0 0 8px;font-size:19px;}
+  .cert-intake .hint{margin:0 0 20px;}
+  .cert-input-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+  .cert-input-row input{
+    flex:1; min-width:200px; max-width:280px;
+    padding:12px 16px; border-radius:8px; border:1.5px solid var(--line);
+    font-size:15px; font-family:inherit; color:var(--ink);
+  }
+  .cert-input-row input:focus{outline:none; border-color:var(--marine);}
+
+  .certificate{
+    background:#FFFEFB;
+    border:2px solid var(--marine-deep);
+    border-radius:16px;
+    padding:52px 48px 42px;
+    position:relative;
+    box-shadow:0 16px 40px rgba(11,61,76,0.16);
+  }
+  .certificate::before{
+    content:"";
+    position:absolute; inset:10px;
+    border:1px solid var(--marine-light);
+    border-radius:10px;
+    pointer-events:none;
+  }
+  .cert-eyebrow{
+    text-align:center; font-size:12px; letter-spacing:.18em; color:var(--marine);
+    font-weight:700; margin-bottom:10px;
+  }
+  .cert-title{
+    text-align:center; font-size:30px; font-weight:900; letter-spacing:.28em;
+    margin:0 0 30px; padding-left:.28em;
+  }
+  .cert-name-line{
+    text-align:center; font-size:18px; margin-bottom:26px; color:var(--ink);
+  }
+  .cert-name-line b{
+    font-family:'Noto Serif KR',serif; font-size:21px; color:var(--marine-deep);
+    border-bottom:2px solid var(--marine-light); padding:0 6px 3px;
+  }
+  .cert-body{
+    font-family:'Noto Serif KR',serif; font-size:16.5px; line-height:2;
+    color:var(--ink); text-align:center; max-width:480px; margin:0 auto 30px;
+    word-break:keep-all; overflow-wrap:break-word;
+  }
+  .cert-footer{
+    display:flex; align-items:flex-end; justify-content:space-between;
+    margin-top:20px; gap:20px; flex-wrap:wrap;
+  }
+  .cert-date{font-size:14px;color:var(--ink-soft);}
+  .cert-issuer{font-size:13.5px;color:var(--ink-soft);text-align:right;}
+  .cert-stamp{
+    width:86px;height:86px;border-radius:50%;
+    border:3px solid var(--stamp-red); color:var(--stamp-red);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    font-family:'Noto Serif KR',serif; transform:rotate(-9deg);
+    flex-shrink:0;
+  }
+  .cert-stamp b{font-size:15px;font-weight:900;}
+  .cert-stamp span{font-size:9px;}
+  .cert-actions{
+    display:flex; justify-content:center; gap:10px; margin-top:28px;
+  }
+  @media print{
+    .topbar, footer, .cert-actions, #view-home, .stamp-overlay, .lightbox{display:none !important;}
+    body{background:#fff;}
+    .certificate{box-shadow:none;}
+    .cert-section{max-width:100%;}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand" onclick="goHome()">
+    <span class="mark">검역</span>
+    수산생물검역관리인 교육
+  </div>
+  <div class="progress-pill">
+    전체 진도 <div class="progress-track"><div class="progress-fill" id="topProgressFill"></div></div>
+    <span id="topProgressText">0/6</span>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- HOME -->
+  <section class="view active" id="view-home">
+    <div class="hero">
+      <span class="eyebrow">검역관리인 법정 직무교육</span>
+      <h1>수산생물검역관리인 교육</h1>
+      <p class="lede">검역시행장 현장에서 반드시 알아야 하는 수산생물 검역 제도, 검역시행장 운영기준, 그리고 검역관리인의 역할을 6개 과정으로 나누어 학습합니다. 각 과정을 마치면 확인 퀴즈를 통해 학습을 점검합니다.</p>
+      <button class="btn" onclick="scrollToModules()">교육 시작하기 →</button>
+    </div>
+
+    <div class="section-label">오리엔테이션</div>
+    <div class="orient" id="orientStrip"></div>
+
+    <div class="section-label" id="modulesAnchor">교육 과정 (전체 6과정)</div>
+    <div class="module-grid" id="moduleGrid"></div>
+  </section>
+
+  <!-- MODULE VIEWER -->
+  <section class="view" id="view-module">
+    <div class="module-header">
+      <div>
+        <div class="num" id="modNum"></div>
+        <h2 id="modTitle"></h2>
+      </div>
+      <button class="btn ghost" onclick="goHome()">← 전체 과정</button>
+    </div>
+
+    <div class="slide-viewer">
+      <div class="slide-frame" onclick="openLightbox()">
+        <img id="slideImg" src="" alt="교육 슬라이드">
+        <span class="zoom-tag">클릭하면 크게 볼 수 있어요 🔍</span>
+      </div>
+      <div class="mini-progress"><div class="fill" id="slideMiniFill"></div></div>
+      <div class="slide-controls">
+        <div class="nav-btns">
+          <button class="icon-btn" id="prevBtn" onclick="prevSlide()" aria-label="이전 슬라이드">‹</button>
+          <button class="icon-btn" id="nextBtn" onclick="nextSlide()" aria-label="다음 슬라이드">›</button>
+        </div>
+        <div class="count" id="slideCount"></div>
+      </div>
+    </div>
+
+    <div class="below-viewer">
+      <span class="hint" id="quizHint">모든 슬라이드를 확인하면 확인 퀴즈가 열립니다.</span>
+      <button class="btn" id="toQuizBtn" onclick="startQuiz()" disabled>확인 퀴즈 풀기 →</button>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="view" id="view-quiz">
+    <div class="module-header">
+      <div>
+        <div class="num" id="quizNum"></div>
+        <h2 id="quizTitle">확인 퀴즈</h2>
+      </div>
+      <button class="btn ghost" onclick="goHome()">← 전체 과정</button>
+    </div>
+    <div id="quizBody"></div>
+    <div class="quiz-footer">
+      <span class="quiz-result" id="quizResult"></span>
+      <div style="display:flex;gap:10px;">
+        <button class="btn secondary" id="retryBtn" onclick="retryQuiz()" style="display:none;">다시 풀기</button>
+        <button class="btn" id="submitQuizBtn" onclick="submitQuiz()">제출하기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPLETE -->
+  <section class="view" id="view-complete">
+    <div class="complete-hero">
+      <div class="big-stamp"><b>수료</b><span>검역완료</span></div>
+      <h2 style="font-size:26px;">모든 과정을 마쳤습니다</h2>
+      <p class="lede" style="margin:0 auto;">수산생물검역관리인 교육 6개 과정을 모두 이수하고 확인 퀴즈를 통과했습니다.</p>
+    </div>
+    <div class="complete-grid" id="completeGrid"></div>
+
+    <div class="cert-section">
+      <div class="cert-intake" id="certIntake">
+        <h3>실천 다짐문 발급받기</h3>
+        <p class="hint">이름을 입력하면 검역관리인 실천 다짐문을 발급해드립니다.</p>
+        <div class="cert-input-row">
+          <input type="text" id="certName" placeholder="이름을 입력하세요" maxlength="20">
+          <button class="btn" onclick="issueCertificate()">다짐문 발급받기 →</button>
+        </div>
+      </div>
+
+      <div class="certificate" id="certificate" style="display:none;">
+        <div class="cert-eyebrow">수산생물검역관리인 교육</div>
+        <div class="cert-title serif">실천다짐문</div>
+        <div class="cert-name-line">검역관리인 <b id="certNameOut"></b></div>
+        <div class="cert-body">
+          “나는 검역관리인으로서 국민 안전과 건강한 수생태계 보호를 위해 관련 법령과 절차를 준수하고 공정하고 책임감 있게 업무를 수행할 것을 다짐합니다.”
+        </div>
+        <div class="cert-footer">
+          <div class="cert-date" id="certDate"></div>
+          <div class="cert-stamp"><b>합격</b><span>확인 완료</span></div>
+          <div class="cert-issuer">수산생물검역관리인 교육<br>이수 확인</div>
+        </div>
+      </div>
+      <div class="cert-actions" id="certActions" style="display:none;">
+        <button class="btn secondary" onclick="editCertificate()">이름 다시 입력</button>
+        <button class="btn" onclick="window.print()">인쇄 / PDF 저장</button>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-bottom:50px;">
+      <button class="btn ghost" onclick="goHome()">과정 목록으로 돌아가기</button>
+    </div>
+  </section>
+
+</div>
+
+<footer>수산생물검역관리인 교육자료 · 학습 진도는 이 브라우저에 저장됩니다</footer>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lb-close" onclick="closeLightbox()" aria-label="닫기">×</button>
+  <img id="lightboxImg" src="" alt="확대된 교육 슬라이드">
+</div>
+
+<div class="stamp-overlay" id="stampOverlay">
+  <div class="stamp-visual" id="stampVisual"><b>합격</b><span>확인 완료</span></div>
+</div>
+
+<script>
+/* ---------------- Data ---------------- */
+const MODULES = [
+  {
+    id:1, title:"수출입 수산생물 검역절차", start:4, end:14,
+    quiz:[
+      {q:"지정검역물에 해당하는 것은 다음 중 무엇입니까?",
+       opts:["훈제 연어","통조림 참치","살아있는 관상용 열대어","자숙(가열)하여 껍질을 제거한 새우"], a:2},
+      {q:"수산생물전염병 중 양서류에 해당하는 법정전염병은 몇 종입니까?",
+       opts:["3종","6종","8종","10종"], a:0},
+      {q:"검역 불합격품에 대한 조치로 옳지 않은 것은?",
+       opts:["반송","소각","매몰","별도 조치 없이 시중 유통"], a:3}
+    ]
+  },
+  {
+    id:2, title:"양서류 수입 유형과 전염병(3종) 특징", start:15, end:21,
+    quiz:[
+      {q:"양서류가 지정검역물 범위에 확대 포함된 시점은?",
+       opts:["2018년","2020년","2023년","2025년"], a:2},
+      {q:"양서류 전염병(3종)이 법정 전염병으로 지정된 시점은?",
+       opts:["2023.1.1.","2024.7.5.","2025.7.5.","2026.1.1."], a:2},
+      {q:"양서류 수입 목적 중 가장 큰 비중을 차지하는 용도는?",
+       opts:["식용","관상용","연구용","사료용"], a:1}
+    ]
+  },
+  {
+    id:3, title:"검역시행장 지정 절차", start:22, end:38,
+    quiz:[
+      {q:"검역시행장의 종류에 해당하지 않는 것은?",
+       opts:["육상수조 보관시설","수족관시설","저온창고시설","노천 야적장"], a:3},
+      {q:"전국 검역시행장 지정 현황에서 가장 많은 비중을 차지하는 시설유형은?",
+       opts:["육상수조","육상양식","수족관","저온창고"], a:1}
+    ]
+  },
+  {
+    id:4, title:"검역시행장 운영·관리", start:39, end:70,
+    quiz:[
+      {q:"불합격품이 발생했을 때 검역관이 부착하는 서식은?",
+       opts:["검역표","불합격품의 표시","지정검역물 관리대장","종사자교육 관리대장"], a:1},
+      {q:"검역시행장에서 관련 기록(검역표 등)은 최소 몇 년간 갖춰두어야 합니까?",
+       opts:["6개월","1년","3년","5년"], a:1},
+      {q:"불합격품 조치 완료 후 검역관이 해야 할 일은?",
+       opts:["원장에게 보고하고 전산으로 기록·관리한다","기록 없이 종결한다","신청인에게만 통보한다","다음 검역까지 보관한다"], a:0}
+    ]
+  },
+  {
+    id:5, title:"소독방법", start:71, end:85,
+    quiz:[
+      {q:"수조 내 수산생물이 있는 경우 소독 시 유의사항으로 옳은 것은?",
+       opts:["직접 소독제를 살포한다","수산생물을 이동시킨 후 소독을 실시한다","소독제 없이 물로만 세척한다","소독은 생략해도 된다"], a:1},
+      {q:"국내에서 승인된 수산용 소독제의 주요 계열은?",
+       opts:["염소계","이산화염소계","알코올계","요오드계"], a:1}
+    ]
+  },
+  {
+    id:6, title:"검역관리인의 역할과 자세", start:86, end:103, exclude:[102],
+    quiz:[
+      {q:"검역관리인의 자격조건으로 옳은 것은?",
+       opts:["수의사 또는 수산질병관리사","세관 공무원","수산업협동조합 직원","일반 사업자"], a:0},
+      {q:"검역관리인이 갖추어야 할 자세 5가지에 해당하지 않는 것은?",
+       opts:["책임감","공정성","청렴성","적극적인 영업활동"], a:3},
+      {q:"검역관리인의 임무에 해당하지 않는 것은?",
+       opts:["지정검역물의 입고·출고·이동 관리","검역시행장 시설검사 및 관리","수출입 관세 산정","종사자 교육 및 출입자 통제"], a:2}
+    ]
+  }
+];
+const TOTAL_SLIDES = 103;
+
+/* ---------------- State ---------------- */
+const STORAGE_KEY = "quarantineCourseProgress_v1";
+function loadProgress(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(raw) return JSON.parse(raw);
+  }catch(e){}
+  const fresh = {};
+  MODULES.forEach(m => fresh[m.id] = {viewed:false, passed:false});
+  return fresh;
+}
+function saveProgress(){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); }catch(e){}
+}
+let progress = loadProgress();
+let currentModuleId = null;
+let currentSlideIndex = 0;
+let quizAnswers = {};
+let quizSubmitted = false;
+
+/* ---------------- Helpers ---------------- */
+function imgPath(n){
+  return "images/slide-" + String(n).padStart(3,"0") + ".jpg";
+}
+function moduleById(id){ return MODULES.find(m => m.id === id); }
+function moduleSlides(m){
+  const list = [];
+  for(let n = m.start; n <= m.end; n++){
+    if(!(m.exclude && m.exclude.includes(n))) list.push(n);
+  }
+  return list;
+}
+function passedCount(){ return MODULES.filter(m => progress[m.id] && progress[m.id].passed).length; }
+
+function updateTopProgress(){
+  const done = passedCount();
+  document.getElementById("topProgressText").textContent = done + "/6";
+  document.getElementById("topProgressFill").style.width = (done/6*100) + "%";
+}
+
+function showView(id){
+  document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  document.body.classList.toggle("mode-wide", id === "view-module" || id === "view-quiz");
+  window.scrollTo({top:0, behavior:"auto"});
+}
+
+function openLightbox(){
+  const src = document.getElementById("slideImg").src;
+  document.getElementById("lightboxImg").src = src;
+  document.getElementById("lightbox").classList.add("show");
+}
+function closeLightbox(){
+  document.getElementById("lightbox").classList.remove("show");
+}
+document.addEventListener("keydown", (e) => {
+  if(e.key === "Escape") closeLightbox();
+});
+
+function goHome(){
+  renderModuleGrid();
+  showView("view-home");
+}
+
+function scrollToModules(){
+  document.getElementById("modulesAnchor").scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+/* ---------------- Home rendering ---------------- */
+function renderOrientation(){
+  const strip = document.getElementById("orientStrip");
+  strip.innerHTML = "";
+  [1,2,3].forEach(n => {
+    const img = document.createElement("img");
+    img.src = imgPath(n);
+    img.alt = "오리엔테이션 슬라이드 " + n;
+    strip.appendChild(img);
+  });
+}
+
+function renderModuleGrid(){
+  updateTopProgress();
+  const grid = document.getElementById("moduleGrid");
+  grid.innerHTML = "";
+  MODULES.forEach(m => {
+    const st = progress[m.id] || {viewed:false, passed:false};
+    const card = document.createElement("button");
+    card.className = "module-card";
+    card.style.border = "1px solid var(--line)";
+    card.onclick = () => openModule(m.id);
+    const slideCount = moduleSlides(m).length;
+    card.innerHTML = `
+      <div class="num">과정 ${m.id}</div>
+      <h3>${m.title}</h3>
+      <div class="meta">슬라이드 ${slideCount}장 · 확인 퀴즈 ${m.quiz.length}문항</div>
+      <div class="status-row">
+        <span class="go">${st.passed ? "다시 보기" : (st.viewed ? "퀴즈 이어하기" : "학습 시작")} →</span>
+        <div class="stamp-badge ${st.passed ? "done" : ""}"><span>합격</span></div>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+/* ---------------- Module viewer ---------------- */
+function openModule(id){
+  currentModuleId = id;
+  currentSlideIndex = 0;
+  const m = moduleById(id);
+  document.getElementById("modNum").textContent = "과정 " + m.id + " / 6";
+  document.getElementById("modTitle").textContent = m.title;
+  renderSlide();
+  showView("view-module");
+}
+
+function renderSlide(){
+  const m = moduleById(currentModuleId);
+  const slides = moduleSlides(m);
+  const slideNum = slides[currentSlideIndex];
+  const total = slides.length;
+  document.getElementById("slideImg").src = imgPath(slideNum);
+  document.getElementById("slideCount").textContent = (currentSlideIndex+1) + " / " + total;
+  document.getElementById("prevBtn").disabled = currentSlideIndex === 0;
+  document.getElementById("nextBtn").disabled = currentSlideIndex === total - 1;
+  document.getElementById("slideMiniFill").style.width = ((currentSlideIndex+1)/total*100) + "%";
+
+  if(currentSlideIndex === total - 1){
+    progress[currentModuleId].viewed = true;
+    saveProgress();
+  }
+  updateQuizButton();
+}
+
+function updateQuizButton(){
+  const st = progress[currentModuleId];
+  const btn = document.getElementById("toQuizBtn");
+  const hint = document.getElementById("quizHint");
+  if(st && st.viewed){
+    btn.disabled = false;
+    hint.textContent = st.passed ? "이 과정의 확인 퀴즈를 통과했습니다. 원하면 다시 풀어볼 수 있습니다." : "모든 슬라이드를 확인했습니다. 이제 확인 퀴즈를 풀어보세요.";
+  } else {
+    btn.disabled = true;
+    hint.textContent = "모든 슬라이드를 끝까지 확인하면 확인 퀴즈가 열립니다.";
+  }
+}
+
+function prevSlide(){ if(currentSlideIndex > 0){ currentSlideIndex--; renderSlide(); } }
+function nextSlide(){
+  const m = moduleById(currentModuleId);
+  const total = moduleSlides(m).length;
+  if(currentSlideIndex < total - 1){ currentSlideIndex++; renderSlide(); }
+}
+document.addEventListener("keydown", (e) => {
+  if(document.getElementById("view-module").classList.contains("active")){
+    if(e.key === "ArrowLeft") prevSlide();
+    if(e.key === "ArrowRight") nextSlide();
+  }
+});
+
+/* ---------------- Quiz ---------------- */
+function startQuiz(){
+  const m = moduleById(currentModuleId);
+  quizAnswers = {};
+  quizSubmitted = false;
+  document.getElementById("quizNum").textContent = "과정 " + m.id + " / 6";
+  document.getElementById("quizTitle").textContent = m.title + " · 확인 퀴즈";
+  renderQuiz();
+  showView("view-quiz");
+}
+
+function renderQuiz(){
+  const m = moduleById(currentModuleId);
+  const body = document.getElementById("quizBody");
+  body.innerHTML = "";
+  const letters = ["A","B","C","D"];
+  m.quiz.forEach((item, qi) => {
+    const card = document.createElement("div");
+    card.className = "quiz-card";
+    let optsHtml = "";
+    item.opts.forEach((opt, oi) => {
+      optsHtml += `<button class="opt" data-q="${qi}" data-o="${oi}" onclick="selectOption(${qi},${oi})">
+        <span class="letter">${letters[oi]}</span><span>${opt}</span>
+      </button>`;
+    });
+    card.innerHTML = `<div class="qnum">문항 ${qi+1} / ${m.quiz.length}</div><h4>${item.q}</h4><div class="options">${optsHtml}</div>`;
+    body.appendChild(card);
+  });
+  document.getElementById("quizResult").textContent = "";
+  document.getElementById("quizResult").className = "quiz-result";
+  document.getElementById("retryBtn").style.display = "none";
+  document.getElementById("submitQuizBtn").style.display = "inline-flex";
+  document.getElementById("submitQuizBtn").disabled = false;
+}
+
+function selectOption(qi, oi){
+  if(quizSubmitted) return;
+  quizAnswers[qi] = oi;
+  document.querySelectorAll(`.opt[data-q="${qi}"]`).forEach(el => el.classList.remove("selected"));
+  document.querySelector(`.opt[data-q="${qi}"][data-o="${oi}"]`).classList.add("selected");
+}
+
+function submitQuiz(){
+  const m = moduleById(currentModuleId);
+  if(Object.keys(quizAnswers).length < m.quiz.length){
+    document.getElementById("quizResult").textContent = "모든 문항에 답해 주세요.";
+    document.getElementById("quizResult").className = "quiz-result fail";
+    return;
+  }
+  quizSubmitted = true;
+  let correct = 0;
+  m.quiz.forEach((item, qi) => {
+    const chosen = quizAnswers[qi];
+    document.querySelectorAll(`.opt[data-q="${qi}"]`).forEach(el => el.style.pointerEvents = "none");
+    const chosenEl = document.querySelector(`.opt[data-q="${qi}"][data-o="${chosen}"]`);
+    const correctEl = document.querySelector(`.opt[data-q="${qi}"][data-o="${item.a}"]`);
+    if(chosen === item.a){
+      correct++;
+      chosenEl.classList.add("correct");
+    } else {
+      chosenEl.classList.add("incorrect");
+      correctEl.classList.add("correct");
+    }
+  });
+  const total = m.quiz.length;
+  const resultEl = document.getElementById("quizResult");
+  const passed = correct === total;
+  resultEl.textContent = `${correct} / ${total} 정답` + (passed ? " · 통과했습니다!" : " · 통과 기준: 전체 정답");
+  resultEl.className = "quiz-result " + (passed ? "pass" : "fail");
+  document.getElementById("submitQuizBtn").style.display = "none";
+  document.getElementById("retryBtn").style.display = "inline-flex";
+
+  if(passed){
+    progress[currentModuleId].passed = true;
+    saveProgress();
+    updateTopProgress();
+    playStamp(() => {
+      if(passedCount() === 6){
+        renderCompleteGrid();
+        showView("view-complete");
+      } else {
+        goHome();
+      }
+    });
+  }
+}
+
+function retryQuiz(){
+  quizAnswers = {};
+  quizSubmitted = false;
+  renderQuiz();
+}
+
+/* ---------------- Stamp animation ---------------- */
+function playStamp(after){
+  const overlay = document.getElementById("stampOverlay");
+  const visual = document.getElementById("stampVisual");
+  visual.classList.remove("slam");
+  void visual.offsetWidth;
+  overlay.classList.add("show");
+  visual.classList.add("slam");
+  setTimeout(() => {
+    overlay.classList.remove("show");
+    if(after) after();
+  }, 1300);
+}
+
+/* ---------------- Completion ---------------- */
+function renderCompleteGrid(){
+  const grid = document.getElementById("completeGrid");
+  grid.innerHTML = "";
+  MODULES.forEach(m => {
+    const item = document.createElement("div");
+    item.className = "complete-item";
+    item.innerHTML = `<div class="mini-stamp">합격</div>과정 ${m.id}<br>${m.title}`;
+    grid.appendChild(item);
+  });
+  restoreCertificate();
+}
+
+const CERT_NAME_KEY = "quarantineCourseName_v1";
+function todayKorean(){
+  const d = new Date();
+  return d.getFullYear() + "년 " + (d.getMonth()+1) + "월 " + d.getDate() + "일";
+}
+function issueCertificate(){
+  const nameInput = document.getElementById("certName");
+  const name = nameInput.value.trim();
+  if(!name){
+    nameInput.focus();
+    nameInput.style.borderColor = "var(--stamp-red)";
+    return;
+  }
+  try{ localStorage.setItem(CERT_NAME_KEY, name); }catch(e){}
+  document.getElementById("certNameOut").textContent = name;
+  document.getElementById("certDate").textContent = todayKorean();
+  document.getElementById("certIntake").style.display = "none";
+  document.getElementById("certificate").style.display = "block";
+  document.getElementById("certActions").style.display = "flex";
+}
+function editCertificate(){
+  document.getElementById("certificate").style.display = "none";
+  document.getElementById("certActions").style.display = "none";
+  document.getElementById("certIntake").style.display = "block";
+  document.getElementById("certName").focus();
+}
+function restoreCertificate(){
+  let savedName = "";
+  try{ savedName = localStorage.getItem(CERT_NAME_KEY) || ""; }catch(e){}
+  if(savedName){
+    document.getElementById("certName").value = savedName;
+    document.getElementById("certNameOut").textContent = savedName;
+    document.getElementById("certDate").textContent = todayKorean();
+    document.getElementById("certIntake").style.display = "none";
+    document.getElementById("certificate").style.display = "block";
+    document.getElementById("certActions").style.display = "flex";
+  } else {
+    document.getElementById("certIntake").style.display = "block";
+    document.getElementById("certificate").style.display = "none";
+    document.getElementById("certActions").style.display = "none";
+  }
+}
+
+/* ---------------- Init ---------------- */
+renderOrientation();
+renderModuleGrid();
+</script>
+</body>
+</html>
