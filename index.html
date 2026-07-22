@@ -6,22 +6,25 @@
 <title>수산생물검역관리인 교육</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700;900&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ink:#12242A;
-    --ink-soft:#3C5359;
-    --marine-deep:#0B3D4C;
-    --marine:#146C7A;
-    --marine-light:#5FA8AE;
-    --marine-pale:#E4EEEE;
-    --paper:#F5F7F6;
+    --ink:#1B2E3A;
+    --ink-soft:#5A7080;
+    --marine-deep:#0E6BA8;
+    --marine:#2E9BD6;
+    --marine-light:#8AD1E8;
+    --marine-pale:#E8F6FB;
+    --paper:#F6FBFD;
     --paper-raised:#FFFFFF;
-    --stamp-red:#B4242C;
-    --stamp-red-dark:#8E1B22;
-    --line:#D7E1E0;
-    --shadow: 0 8px 24px rgba(11,61,76,0.10);
-    --radius: 14px;
+    --coral:#FF8FA3;
+    --coral-dark:#E8637C;
+    --sun:#FFC94D;
+    --stamp-red:#E8637C;
+    --stamp-red-dark:#C94D63;
+    --line:#DCEEF5;
+    --shadow: 0 10px 26px rgba(14,107,168,0.12);
+    --radius: 20px;
   }
   *{box-sizing:border-box;}
   html{scroll-behavior:smooth;}
@@ -34,9 +37,9 @@
     word-break:keep-all;
   }
   h1,h2,h3,.serif{
-    font-family:'Noto Serif KR', serif;
+    font-family:'Jua', sans-serif;
     color:var(--marine-deep);
-    letter-spacing:-0.01em;
+    letter-spacing:0.01em;
   }
   a{color:inherit;}
   button{font-family:inherit;cursor:pointer;}
@@ -47,28 +50,27 @@
   /* ---------- Top bar ---------- */
   .topbar{
     position:sticky; top:0; z-index:50;
-    background:var(--marine-deep);
+    background:linear-gradient(120deg, var(--marine-deep), var(--marine));
     color:#fff;
     display:flex; align-items:center; justify-content:space-between;
-    padding:14px 24px;
+    padding:12px 24px;
     box-shadow:0 2px 12px rgba(0,0,0,0.15);
   }
   .topbar .brand{
     display:flex; align-items:center; gap:10px;
-    font-family:'Noto Serif KR', serif;
-    font-weight:700;
-    font-size:17px;
+    font-family:'Jua', sans-serif;
+    font-weight:400;
+    font-size:18px;
     cursor:pointer;
   }
   .brand .mark{
-    width:30px;height:30px;border-radius:50%;
-    border:2px solid var(--stamp-red);
-    display:flex;align-items:center;justify-content:center;
-    color:var(--stamp-red);
-    font-size:11px; font-weight:900;
+    width:36px;height:36px;border-radius:50%;
+    overflow:hidden;
     background:#fff;
     flex-shrink:0;
+    box-shadow:0 2px 6px rgba(0,0,0,0.2);
   }
+  .brand .mark img{width:100%;height:100%;object-fit:cover;object-position:50% 15%;}
   .topbar .progress-pill{
     display:flex;align-items:center;gap:10px;
     font-size:13px;
@@ -94,9 +96,25 @@
 
   /* ---------- Hero ---------- */
   .hero{
-    padding:64px 0 40px;
+    padding:56px 0 40px;
     text-align:left;
+    display:flex; align-items:center; gap:36px; flex-wrap:wrap;
   }
+  .hero .hero-text{flex:1; min-width:280px;}
+  .hero .hero-mascot{
+    width:190px; flex-shrink:0;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .hero .hero-mascot img{
+    width:100%; display:block;
+    filter:drop-shadow(0 14px 20px rgba(14,107,168,0.22));
+    animation:bob 3.2s ease-in-out infinite;
+  }
+  @keyframes bob{
+    0%,100%{transform:translateY(0) rotate(-2deg);}
+    50%{transform:translateY(-10px) rotate(2deg);}
+  }
+  @media (max-width:640px){ .hero{gap:12px;} .hero .hero-mascot{width:120px; order:-1; margin:0 auto;} .hero .hero-text{text-align:center;} }
   .hero .eyebrow{
     display:inline-block;
     font-size:12px; letter-spacing:0.14em;
@@ -106,12 +124,13 @@
     padding:4px 10px;
     border-radius:20px;
     margin-bottom:18px;
+    background:var(--marine-pale);
   }
   .hero h1{
-    font-size:38px;
-    font-weight:900;
+    font-size:36px;
+    font-weight:400;
     margin:0 0 14px;
-    line-height:1.25;
+    line-height:1.3;
   }
   .hero p.lede{
     font-size:16px;
@@ -124,10 +143,10 @@
     background:var(--marine-deep);
     color:#fff;
     border:none;
-    padding:13px 26px;
-    border-radius:8px;
+    padding:14px 28px;
+    border-radius:999px;
     font-size:15px;
-    font-weight:600;
+    font-weight:700;
     transition:background .2s ease, transform .15s ease;
   }
   .btn:hover{background:var(--marine); transform:translateY(-1px);}
@@ -150,7 +169,7 @@
     margin-bottom:8px;
   }
   .orient img{
-    height:130px; border-radius:8px; border:1px solid var(--line);
+    height:130px; border-radius:14px; border:1px solid var(--line);
     box-shadow:var(--shadow);
     flex-shrink:0;
   }
@@ -180,27 +199,26 @@
     position:relative;
     transition:transform .15s ease, box-shadow .15s ease;
   }
-  .module-card:hover{transform:translateY(-2px); box-shadow:0 12px 28px rgba(11,61,76,0.14);}
+  .module-card:hover{transform:translateY(-3px) rotate(-0.3deg); box-shadow:0 14px 30px rgba(14,107,168,0.16);}
   .module-card .num{
-    font-family:'Noto Serif KR',serif;
-    font-size:13px; color:var(--marine-light); font-weight:700;
+    font-family:'Jua',sans-serif;
+    font-size:13px; color:var(--marine); font-weight:400;
   }
-  .module-card h3{margin:0; font-size:17px;}
+  .module-card h3{margin:0; font-size:17px; font-family:'Noto Sans KR',sans-serif; font-weight:700; color:var(--ink);}
   .module-card .meta{font-size:12.5px;color:var(--ink-soft);}
   .module-card .status-row{
     display:flex;align-items:center;justify-content:space-between;
     margin-top:auto; padding-top:10px;
   }
   .stamp-badge{
-    width:38px;height:38px;border-radius:50%;
-    border:2px solid var(--stamp-red);
-    color:var(--stamp-red);
-    display:flex;align-items:center;justify-content:center;
-    font-size:9px;font-weight:900;text-align:center;
-    opacity:0.18;
-    transform:rotate(-12deg);
+    width:40px;height:40px;border-radius:50%;
+    overflow:hidden;
+    background:var(--marine-pale);
+    opacity:0.35; filter:grayscale(1);
+    transition:opacity .2s ease, filter .2s ease, transform .2s ease;
   }
-  .stamp-badge.done{opacity:1;}
+  .stamp-badge img{width:100%;height:100%;object-fit:cover;object-position:50% 15%;}
+  .stamp-badge.done{opacity:1; filter:none; transform:scale(1.08) rotate(-6deg);}
   .module-card .go{font-size:13px;font-weight:600;color:var(--marine-deep);}
 
   /* ---------- Module viewer ---------- */
@@ -210,7 +228,7 @@
     flex-wrap:wrap;
   }
   .module-header h2{font-size:26px;margin:4px 0 6px;}
-  .module-header .num{color:var(--marine-light);font-weight:700;font-family:'Noto Serif KR',serif;font-size:14px;}
+  .module-header .num{color:var(--marine);font-weight:400;font-family:'Jua',sans-serif;font-size:15px;}
 
   .slide-viewer{
     background:var(--paper-raised);
@@ -260,7 +278,7 @@
   .slide-controls .count{font-size:13px;color:var(--ink-soft);font-weight:500;}
   .nav-btns{display:flex;gap:8px;}
   .icon-btn{
-    width:42px;height:42px;border-radius:8px;
+    width:44px;height:44px;border-radius:50%;
     border:1.5px solid var(--marine-deep);
     background:#fff; color:var(--marine-deep);
     font-size:18px; display:flex;align-items:center;justify-content:center;
@@ -320,47 +338,47 @@
   .quiz-result.pass{color:#1E5C38;}
   .quiz-result.fail{color:var(--stamp-red-dark);}
 
-  /* ---------- Stamp animation ---------- */
+  /* ---------- Celebration ---------- */
   .stamp-overlay{
-    position:fixed; inset:0; background:rgba(11,36,42,0.55);
+    position:fixed; inset:0; background:rgba(14,60,90,0.45);
     display:none; align-items:center; justify-content:center; z-index:200;
   }
   .stamp-overlay.show{display:flex;}
   .stamp-visual{
-    width:180px;height:180px;border-radius:50%;
-    border:6px solid var(--stamp-red);
-    color:var(--stamp-red);
+    width:220px;
+    padding:26px 22px 22px;
+    border-radius:28px;
     background:#fff;
+    box-shadow:0 20px 50px rgba(0,0,0,0.25);
     display:flex;flex-direction:column;align-items:center;justify-content:center;
-    font-family:'Noto Serif KR',serif;
-    transform:scale(2.4) rotate(-16deg);
+    transform:scale(0.3) rotate(8deg);
     opacity:0;
   }
+  .stamp-visual img{width:120px; margin-bottom:12px; filter:drop-shadow(0 8px 12px rgba(14,107,168,0.25));}
   .stamp-visual.slam{
-    animation:slam .45s cubic-bezier(.2,.9,.3,1) forwards;
+    animation:pop-in .55s cubic-bezier(.26,1.4,.4,1) forwards;
   }
-  .stamp-visual b{font-size:26px;font-weight:900;}
-  .stamp-visual span{font-size:12px;margin-top:4px;letter-spacing:.05em;}
-  @keyframes slam{
-    0%{transform:scale(2.4) rotate(-16deg); opacity:0;}
-    55%{transform:scale(0.92) rotate(-10deg); opacity:1;}
-    75%{transform:scale(1.06) rotate(-12deg);}
-    100%{transform:scale(1) rotate(-10deg); opacity:1;}
+  .stamp-visual b{font-size:19px;font-weight:400;font-family:'Jua',sans-serif;color:var(--marine-deep);}
+  .stamp-visual span{font-size:12.5px;margin-top:4px;color:var(--ink-soft);}
+  @keyframes pop-in{
+    0%{transform:scale(0.3) rotate(8deg); opacity:0;}
+    60%{transform:scale(1.08) rotate(-4deg); opacity:1;}
+    80%{transform:scale(0.96) rotate(2deg);}
+    100%{transform:scale(1) rotate(0deg); opacity:1;}
   }
 
   /* ---------- Completion ---------- */
   .complete-hero{
-    text-align:center; padding:70px 0 30px;
+    text-align:center; padding:64px 0 30px;
   }
   .complete-hero .big-stamp{
-    width:120px;height:120px;border-radius:50%;
-    border:5px solid var(--stamp-red); color:var(--stamp-red);
-    display:flex;flex-direction:column;align-items:center;justify-content:center;
-    margin:0 auto 24px; font-family:'Noto Serif KR',serif;
-    transform:rotate(-10deg);
+    width:150px;
+    margin:0 auto 20px;
   }
-  .complete-hero .big-stamp b{font-size:20px;font-weight:900;}
-  .complete-hero .big-stamp span{font-size:11px;}
+  .complete-hero .big-stamp img{
+    width:100%; filter:drop-shadow(0 14px 20px rgba(14,107,168,0.25));
+    animation:bob 3.2s ease-in-out infinite;
+  }
   .complete-grid{
     display:grid;grid-template-columns:repeat(3,1fr);gap:14px;
     max-width:640px;margin:0 auto 50px;
@@ -371,13 +389,13 @@
     padding:16px 10px; text-align:center; font-size:12.5px; color:var(--ink-soft);
   }
   .complete-item .mini-stamp{
-    width:40px;height:40px;border-radius:50%;border:2px solid var(--stamp-red);color:var(--stamp-red);
-    display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:900;
+    width:44px;height:44px;border-radius:50%;overflow:hidden;background:var(--marine-pale);
     margin:0 auto 8px;
   }
+  .complete-item .mini-stamp img{width:100%;height:100%;object-fit:cover;object-position:50% 15%;}
   .pledge{
     max-width:600px;margin:0 auto 60px;text-align:center;
-    font-family:'Noto Serif KR',serif;font-size:16px;color:var(--marine-deep);
+    font-family:'Jua',sans-serif;font-size:16px;color:var(--marine-deep);
     line-height:1.9; padding:28px 30px; border-top:1px solid var(--line); border-bottom:1px solid var(--line);
   }
   footer{
@@ -385,7 +403,7 @@
   }
 
   /* ---------- Certificate ---------- */
-  .cert-section{max-width:640px;margin:0 auto 60px;}
+  .cert-section{max-width:780px;margin:0 auto 60px;}
   .cert-intake{
     background:var(--paper-raised); border:1px solid var(--line); border-radius:var(--radius);
     box-shadow:var(--shadow); padding:30px 34px; text-align:center;
@@ -403,8 +421,8 @@
   .certificate{
     background:#FFFEFB;
     border:2px solid var(--marine-deep);
-    border-radius:16px;
-    padding:52px 48px 42px;
+    border-radius:24px;
+    padding:52px 40px 42px;
     position:relative;
     box-shadow:0 16px 40px rgba(11,61,76,0.16);
   }
@@ -420,19 +438,19 @@
     font-weight:700; margin-bottom:10px;
   }
   .cert-title{
-    text-align:center; font-size:30px; font-weight:900; letter-spacing:.28em;
-    margin:0 0 30px; padding-left:.28em;
+    text-align:center; font-size:34px; font-weight:400; letter-spacing:.2em;
+    margin:0 0 30px; padding-left:.2em;
   }
   .cert-name-line{
     text-align:center; font-size:18px; margin-bottom:26px; color:var(--ink);
   }
   .cert-name-line b{
-    font-family:'Noto Serif KR',serif; font-size:21px; color:var(--marine-deep);
+    font-family:'Jua',sans-serif; font-size:22px; color:var(--marine-deep);
     border-bottom:2px solid var(--marine-light); padding:0 6px 3px;
   }
   .cert-body{
-    font-family:'Noto Serif KR',serif; font-size:16.5px; line-height:2;
-    color:var(--ink); text-align:center; max-width:480px; margin:0 auto 30px;
+    font-family:'Noto Sans KR',sans-serif; font-weight:500; font-size:16px; line-height:1.9;
+    color:var(--ink); text-align:center; max-width:660px; margin:0 auto 30px;
     word-break:keep-all; overflow-wrap:break-word;
   }
   .cert-footer{
@@ -441,15 +459,12 @@
   }
   .cert-date{font-size:14px;color:var(--ink-soft);}
   .cert-issuer{font-size:13.5px;color:var(--ink-soft);text-align:right;}
-  .cert-stamp{
-    width:86px;height:86px;border-radius:50%;
-    border:3px solid var(--stamp-red); color:var(--stamp-red);
-    display:flex;flex-direction:column;align-items:center;justify-content:center;
-    font-family:'Noto Serif KR',serif; transform:rotate(-9deg);
+  .cert-mascot{
+    width:92px;height:92px;
+    display:flex;align-items:center;justify-content:center;
     flex-shrink:0;
   }
-  .cert-stamp b{font-size:15px;font-weight:900;}
-  .cert-stamp span{font-size:9px;}
+  .cert-mascot img{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 4px 8px rgba(11,61,76,0.18));}
   .cert-actions{
     display:flex; justify-content:center; gap:10px; margin-top:28px;
   }
@@ -465,7 +480,7 @@
 
 <div class="topbar">
   <div class="brand" onclick="goHome()">
-    <span class="mark">검역</span>
+    <span class="mark"><img src="images/pose_11.png" alt="FiPO"></span>
     수산생물검역관리인 교육
   </div>
   <div class="progress-pill">
@@ -479,10 +494,13 @@
   <!-- HOME -->
   <section class="view active" id="view-home">
     <div class="hero">
-      <span class="eyebrow">검역관리인 법정 직무교육</span>
-      <h1>수산생물검역관리인 교육</h1>
-      <p class="lede">검역시행장 현장에서 반드시 알아야 하는 수산생물 검역 제도, 검역시행장 운영기준, 그리고 검역관리인의 역할을 6개 과정으로 나누어 학습합니다. 각 과정을 마치면 확인 퀴즈를 통해 학습을 점검합니다.</p>
-      <button class="btn" onclick="scrollToModules()">교육 시작하기 →</button>
+      <div class="hero-text">
+        <span class="eyebrow">검역관리인 법정 직무교육</span>
+        <h1>수산생물검역관리인 교육</h1>
+        <p class="lede">검역시행장 현장에서 반드시 알아야 하는 수산생물 검역 제도, 검역시행장 운영기준, 그리고 검역관리인의 역할을 6개 과정으로 나누어 학습합니다. 각 과정을 마치면 확인 퀴즈를 통해 학습을 점검합니다.</p>
+        <button class="btn" onclick="scrollToModules()">교육 시작하기 →</button>
+      </div>
+      <div class="hero-mascot"><img src="images/pose_01.png" alt="FiPO 마스코트"></div>
     </div>
 
     <div class="section-label">오리엔테이션</div>
@@ -545,7 +563,7 @@
   <!-- COMPLETE -->
   <section class="view" id="view-complete">
     <div class="complete-hero">
-      <div class="big-stamp"><b>수료</b><span>검역완료</span></div>
+      <div class="big-stamp"><img src="images/pose_15.png" alt="축하 마스코트"></div>
       <h2 style="font-size:26px;">모든 과정을 마쳤습니다</h2>
       <p class="lede" style="margin:0 auto;">수산생물검역관리인 교육 6개 과정을 모두 이수하고 확인 퀴즈를 통과했습니다.</p>
     </div>
@@ -566,11 +584,12 @@
         <div class="cert-title serif">실천다짐문</div>
         <div class="cert-name-line">검역관리인 <b id="certNameOut"></b></div>
         <div class="cert-body">
-          “나는 검역관리인으로서 국민 안전과 건강한 수생태계 보호를 위해 관련 법령과 절차를 준수하고 공정하고 책임감 있게 업무를 수행할 것을 다짐합니다.”
+          “나는 검역관리인으로서 국민 안전과 건강한 수생태계 보호를 위해<br>
+          관련 법령과 절차를 준수하고 공정하고 책임감 있게 업무를 수행할 것을 다짐합니다.”
         </div>
         <div class="cert-footer">
           <div class="cert-date" id="certDate"></div>
-          <div class="cert-stamp"><b>합격</b><span>확인 완료</span></div>
+          <div class="cert-mascot"><img src="images/pose_14.png" alt="FiPO 마스코트"></div>
           <div class="cert-issuer">수산생물검역관리인 교육<br>이수 확인</div>
         </div>
       </div>
@@ -595,7 +614,10 @@
 </div>
 
 <div class="stamp-overlay" id="stampOverlay">
-  <div class="stamp-visual" id="stampVisual"><b>합격</b><span>확인 완료</span></div>
+  <div class="stamp-visual" id="stampVisual">
+    <img src="images/pose_02.png" alt="축하 마스코트">
+    <b>참 잘했어요!</b><span>확인 퀴즈 통과</span>
+  </div>
 </div>
 
 <script>
@@ -763,7 +785,7 @@ function renderModuleGrid(){
       <div class="meta">슬라이드 ${slideCount}장 · 확인 퀴즈 ${m.quiz.length}문항</div>
       <div class="status-row">
         <span class="go">${st.passed ? "다시 보기" : (st.viewed ? "퀴즈 이어하기" : "학습 시작")} →</span>
-        <div class="stamp-badge ${st.passed ? "done" : ""}"><span>합격</span></div>
+        <div class="stamp-badge ${st.passed ? "done" : ""}"><img src="images/mascot.png" alt="완료"></div>
       </div>
     `;
     grid.appendChild(card);
@@ -939,7 +961,7 @@ function renderCompleteGrid(){
   MODULES.forEach(m => {
     const item = document.createElement("div");
     item.className = "complete-item";
-    item.innerHTML = `<div class="mini-stamp">합격</div>과정 ${m.id}<br>${m.title}`;
+    item.innerHTML = `<div class="mini-stamp"><img src="images/mascot.png" alt=""></div>과정 ${m.id}<br>${m.title}`;
     grid.appendChild(item);
   });
   restoreCertificate();
