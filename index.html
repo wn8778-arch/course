@@ -267,6 +267,14 @@
     font-size:12px; padding:5px 10px; border-radius:20px;
     pointer-events:none;
   }
+  @media (max-width:640px){
+    .slide-frame .zoom-tag{
+      right:8px; bottom:8px; padding:6px; font-size:13px;
+      width:26px; height:26px; display:flex; align-items:center; justify-content:center;
+      border-radius:50%;
+    }
+    .zoom-tag-text{display:none;}
+  }
 
   /* Lightbox */
   .lightbox{
@@ -554,7 +562,7 @@
     <div class="slide-viewer">
       <div class="slide-frame" onclick="openLightbox()">
         <img id="slideImg" src="" alt="교육 슬라이드">
-        <span class="zoom-tag">클릭하면 크게 볼 수 있어요 🔍</span>
+        <span class="zoom-tag"><span class="zoom-tag-text">클릭하면 크게 볼 수 있어요 </span>🔍</span>
       </div>
       <div class="mini-progress"><div class="fill" id="slideMiniFill"></div></div>
       <div class="slide-controls">
